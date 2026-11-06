@@ -1,0 +1,39 @@
+<Window x:Class="MagicTools.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="magictools" Width="1180" Height="760" MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="#F4F6F8" Icon="Assets/magictools.ico">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="300"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Background="White" BorderBrush="#E4E8EE" BorderThickness="0,0,1,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="22,22,22,8">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="36" Height="36" CornerRadius="11" Background="#2457D6">
+              <Grid Width="18" Height="18">
+                <Path Fill="White" Stretch="Fill" Data="M0,0.5 H16 V3.1 H0 Z M0,6.7 H12.2 V9.3 H0 Z M0,12.9 H7.4 V15.5 H0 Z"/>
+                <Ellipse Width="4.2" Height="4.2" Fill="#D6E2FF" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+              </Grid>
+            </Border>
+            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="magictools" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock Text="系统工具" Foreground="#6C7585" FontSize="12" Margin="0,1,0,0"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+        <Border DockPanel.Dock="Bottom" Padding="22,14" BorderBrush="#E4E8EE" BorderThickness="0,1,0,0">
+          <TextBlock x:Name="SideStatus" Text="管理员模式" Foreground="#6C7585" FontSize="12" TextWrapping="Wrap"/>
+        </Border>
+        <ScrollViewer x:Name="NavScroll" CanContentScroll="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12,8,12,16" PreviewMouseWheel="Nav_Wheel">
+          <StackPanel x:Name="NavHost"/>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+
+    <ContentControl x:Name="Host" Grid.Column="1"/>
+  </Grid>
+</Window>
